@@ -8,16 +8,26 @@ body {
     font-family: 'Nunito', sans-serif;
     font-weight: 400;
     font-size: 100%;
-    background: #F1F1F1;
+    background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        url('./images/Main_page_image.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    /* Keeps image still while scrolling */
+    overflow-x: hidden;
 }
 
-*, html {
-    --primaryGradient: linear-gradient(93.12deg, #581B98 0.52%, #9C1DE7 100%);
+*,
+html {
+    --primaryGradient: linear-gradient(135deg, #0A2A66, #0e80e3);
     --secondaryGradient: linear-gradient(268.91deg, #581B98 -2.14%, #9C1DE7 99.69%);
     --primaryBoxShadow: 0px 10px 15px rgba(0, 0, 0, 0.1);
     --secondaryBoxShadow: 0px -10px 15px rgba(0, 0, 0, 0.1);
     --primary: #581B98;
 }
+
+
 
 /* CHATBOX
 =============== */
@@ -25,32 +35,79 @@ body {
     position: absolute;
     bottom: 30px;
     right: 30px;
+    background-image: url(/standalone-frontend/images/Main_page_image.png);
 }
+
 
 /* CONTENT IS CLOSE */
 .chatbox__support {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    width: 350px;
+    height: 5dvh;
+    z-index: -1;
+    opacity: 0;
+    transition: all .5s cubic-bezier(.19, 1, .22, 1);
+    transform: scale(0);
+    transform-origin: bottom right;
+    border-radius: 20px;
+    overflow: hidden;
     display: flex;
+    flex-direction: column;
+    border-radius: 1%;
+    /* display: none;
     flex-direction: column;
     background: #eee;
     width: 300px;
     height: 350px;
     z-index: -123456;
     opacity: 0;
-    transition: all .5s ease-in-out;
+    transition: all .5s ease-in-out; */
 }
 
 /* CONTENT ISOPEN */
 .chatbox--active {
-    transform: translateY(-40px);
+    transform: scale(1);
+    /* Grow to normal size */
+    opacity: 1;
+    z-index: 123456;
+    /* transform: translateY(-40px);
     z-index: 123456;
     opacity: 1;
+    display: flex; */
+    animation: none;
 
 }
 
 /* BUTTON */
 .chatbox__button {
-    text-align: right;
+    position: fixed;
+    bottom: 30px;
+    right: 20px;
+    border-radius: 50%;
+    z-index: 999999;
+    /* Ensure button is always on top */
 }
+
+.chatbox__button button img {
+    /* Set the icon size relative to the button */
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    /* Ensure it doesn't stretch */
+    object-fit: contain;
+    transition: transform 0.5s ease-in-out;
+    display: block;
+}
+.chatbox--active .chatbox__button button {
+    animation: none;
+}
+.chatbox--active .chatbox__button button img {
+    transform: rotate(180deg);
+    
+}
+
 
 .send__button {
     padding: 6px;
@@ -63,9 +120,14 @@ body {
 
 /* HEADER */
 .chatbox__header {
-    position: sticky;
-    top: 0;
-    background: orange;
+    background: #004a99;
+    /* Official Poornima Blue */
+    padding: 15px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
 }
 
 /* MESSAGES */
@@ -87,6 +149,8 @@ body {
 }
 
 .messages__item--visitor {
+    background: #ffffff; /* Clean White */
+    color: #333;        /* Dark gray text for readability */
     margin-right: auto;
 }
 
@@ -118,8 +182,10 @@ body {
     box-shadow: var(--primaryBoxShadow);
 }
 
-.chatbox__image--header {
+.chatbox__image--header img {
     margin-right: 10px;
+    width: 50px;
+    border-radius: 50%;
 }
 
 .chatbox__heading--header {
@@ -149,14 +215,15 @@ body {
     border-top-left-radius: 20px;
     border-top-right-radius: 20px;
     border-bottom-right-radius: 20px;
+    background-color: var(--primaryGradient);
 }
 
 .messages__item--operator {
     border-top-left-radius: 20px;
     border-top-right-radius: 20px;
     border-bottom-left-radius: 20px;
-    background: var(--primary);
-    color: white;
+    background:rgb(214, 213, 213);
+    color: var(--primaryGradient)
 }
 
 /* FOOTER */
@@ -166,7 +233,7 @@ body {
     align-items: center;
     justify-content: space-between;
     padding: 20px 20px;
-    background: var(--secondaryGradient);
+    background: var(--primaryGradient);
     box-shadow: var(--secondaryBoxShadow);
     border-bottom-right-radius: 10px;
     border-bottom-left-radius: 10px;
@@ -189,12 +256,27 @@ body {
 .chatbox__button button:focus,
 .chatbox__button button:visited {
     padding: 10px;
-    background: white;
+
     border: none;
     outline: none;
     border-top-left-radius: 50px;
     border-top-right-radius: 50px;
     border-bottom-left-radius: 50px;
-    box-shadow: 0px 10px 15px rgba(0, 0, 0, 0.1);
+
     cursor: pointer;
+    animation: pulse-animation 2s infinite ease-in-out;
+}
+@keyframes pulse-animation {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+    50% {
+        transform: scale(1.1); /* Grows slightly */
+        box-shadow: 0 8px 25px rgba(0, 74, 153, 0.4); /* Glows blue */
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
 }

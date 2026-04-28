@@ -8,15 +8,15 @@
 </head>
 <body>
 <div class="container">
+    
     <div class="chatbox">
         <div class="chatbox__support">
             <div class="chatbox__header">
                 <div class="chatbox__image--header">
-                    <img src="https://img.icons8.com/color/48/000000/circled-user-female-skin-type-5--v1.png" alt="image">
+                    <img src="/static/images/Poornima_logo.jpeg" alt="image">
                 </div>
                 <div class="chatbox__content--header">
-                    <h4 class="chatbox__heading--header">Chat support</h4>
-                    <p class="chatbox__description--header">Hi. My name is Sam. How can I help you?</p>
+                    <p class="chatbox__description--header">Hi. Your PoornimaSaathi here.</p>
                 </div>
             </div>
             <div class="chatbox__messages">
@@ -28,15 +28,16 @@
             </div>
         </div>
         <div class="chatbox__button">
-            <button><img src="{{ url_for('static', filename='images/chatbox-icon.svg') }}" /></button>
+            <button><img src="/static/images/Poornima_logo.jpeg" alt="image"></button>
         </div>
     </div>
 </div>
 
-    <script>
-        $SCRIPT_ROOT = {{ request.script_root|tojson }};
-    </script>
-    <script type="text/javascript" src="{{ url_for('static', filename='app.js') }}"></script>
+   <script>
+    // This tells JavaScript where your server is running
+    var $SCRIPT_ROOT = {{ request.script_root|tojson|safe }};
+</script>
 
+<script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
 </html>
